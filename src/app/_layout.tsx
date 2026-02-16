@@ -54,6 +54,13 @@ function WebTabsLayout() {
           tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
         }}
       />
+      <WebTabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="settings" />,
+        }}
+      />
     </WebTabs>
   );
 }
@@ -79,6 +86,17 @@ function NativeTabsLayout() {
             ios: { sf: "cursorarrow.rays" },
             default: {
               src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="info" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="settings">
+        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: { default: "gearshape", selected: "gearshape.fill" } },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="settings" />,
             },
           })}
         />
